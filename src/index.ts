@@ -8,10 +8,24 @@ const app = new App({
     signingSecret: process.env.SLACK_SIGNING_SECRET!,
 });
 
+app.message("hi", async ({ message, say }) => {
+    await say('Hello!')
+});
+
+app.message("muffin", async ({ message, say }) => {
+    await say('Where??? Where is the muffin??? :muffin: :muffin: :muffin:')
+});
+
+app.command('/vladbotter', async ({ command, ack, respond }) => {
+    await ack();
+    await respond(`what can I do to help?`);
+    await respond(`Oh wait I can't do anything :noooovanish:`);
+});
+
 (async () => {
 app.event("member_joined_channel", async ({ event, say }) => {
     if(event.channel === process.env.CHANNEL_ID) {
-        await say('<@${event.user}>')
+        await say(`Welcome! :druski-dance-2: :yayayayayay: <@${event.user}>`)
     }    
 
 });
